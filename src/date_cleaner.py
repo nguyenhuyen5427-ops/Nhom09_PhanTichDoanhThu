@@ -87,5 +87,7 @@ class DateCleaner:
             self.df['Quarter'] = self.df['Order Date'].dt.quarter
             
         if 'Postal Code' in self.df.columns:
-            self.df['Postal Code'] = self.df['Postal Code'].fillna('00000').astype(str).str.zfill(5)
+            codes = pd.to_numeric(self.df['Postal Code'], errors='coerce').astype('Int64')
+            self.df['Postal Code'] = codes.astype('string').str.zfill(5)
+
         return self.df
